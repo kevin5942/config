@@ -16,7 +16,7 @@
 
 - Reduce repeated property-key encoding overhead when computing canonical Evidence digests.
 
-- Reuse matching row key order when saving canonical Evidence bundles and snapshots.
+- Reuse matching row key order when hashing and saving Evidence and snapshots.
 
 - Show the category each Gradle dependency requests, including platform and enforced-platform, alongside its containing variant. [#15818](https://github.com/morluto/rea/pull/15818). Thanks @WoWHellgarve-HolyDeeW.
 
@@ -371,6 +371,8 @@
 
 - Skip sorting analysis view indices already supplied in source order.
 
+- Skip character-by-character sizing for text pages guaranteed to fit the response budget.
+
 - Speed up analysis views with long lists of limitations or unknowns while preserving required messages and omission counts.
 
 - Speed up MCP suggestions for manifest and occurrence IDs by reusing validated IDs and filtering them as you type.
@@ -614,6 +616,8 @@
 - Size long escaped JSON strings faster while preserving bounded budget checks and exact UTF-8 lengths.
 
 - Speed up JSON storage estimates for Evidence with long plain or escaped strings.
+
+- Reduce repeated JSON sizing work for source-map URLs and identifiers.
 
 - Return an empty UTF-8 tail for an invalid NaN byte budget while preserving ordinary bounded excerpts. [#19449](https://github.com/morluto/rea/pull/19449). Thanks @ShuaixinHuang01.
 
