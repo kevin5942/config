@@ -16,6 +16,8 @@
 
 - Reduce repeated property-key encoding overhead when computing canonical Evidence digests.
 
+- Reuse matching row key order when saving canonical Evidence bundles and snapshots.
+
 - Show the category each Gradle dependency requests, including platform and enforced-platform, alongside its containing variant. [#15818](https://github.com/morluto/rea/pull/15818). Thanks @WoWHellgarve-HolyDeeW.
 
 - Inspect Amiga Hunk load files and extract stored code/data offline, preserving later hunks across file-level debug records. [#14932](https://github.com/morluto/rea/pull/14932). Thanks @mvanhorn.
@@ -609,7 +611,7 @@
 
 - Size long escaped JSON strings faster while preserving bounded budget checks and exact UTF-8 lengths.
 
-- Speed up JSON size estimation for Evidence with longer strings.
+- Speed up JSON storage estimates for Evidence with long plain or escaped strings.
 
 - Return an empty UTF-8 tail for an invalid NaN byte budget while preserving ordinary bounded excerpts. [#19449](https://github.com/morluto/rea/pull/19449). Thanks @ShuaixinHuang01.
 
