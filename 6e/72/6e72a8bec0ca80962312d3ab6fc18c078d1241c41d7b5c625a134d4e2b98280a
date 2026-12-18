@@ -38,7 +38,7 @@
 
 - Match literal path prefixes followed by `/**` with fewer allocations in artifact inventory and extraction views.
 
-- Reduce sorting work for small artifact inventory pages ordered by member size.
+- Reduce sorting work for small pages of artifact members ordered by size and JavaScript facts grouped by property.
 
 - Inspect printable strings in local files with exact byte windows, encoding-aware counts and retained result pages; dense mixed-encoding windows return a usable retry length. [#17010](https://github.com/morluto/rea/pull/17010). Thanks @anant8140.
 
@@ -100,7 +100,13 @@
 
 - MCP paging guidance shows how to import a saved Evidence bundle once and reuse its retained records across pages.
 
+- Speed up MCP prompt completion for long lists of retained Evidence IDs.
+
 ### Fixes
+
+- Explain a `trace_javascript_semantics` result without seed matches: name the semantic node retention control that stopped the analyzed graph early, and the numeric value to pass when a literal seed is numeric text such as `"30000"`.
+
+- Describe the `trace_javascript_semantics` seed kinds, numeric literal matching and directions, advertise a property-seed example, and show the required `property_keys` of `javascript-facts` views in `inspect_analysis_view`, since the compact MCP schema reduces `query` and `view` to plain objects.
 
 - Avoid allocating escaped JSON text beyond the remaining byte budget when measuring long strings in reports and Evidence.
 
@@ -449,6 +455,10 @@
 - Keep the macOS ARM64 npm download cache scoped to the current lockfile.
 
 - Run the affected tests on macOS for test-only pull requests, keeping both full Apple verification jobs for broader changes.
+
+- Run native provenance and dyld environment verification concurrently in the macOS bundle check.
+
+- Verify both packaged Python bridges in one process without decompressing the archive again for each file.
 - Run the Windows CI application typecheck with four CPUs and the scripts check with two.
 - Run the reverse tools coverage and mutation preflight job on Linux ARM64.
 

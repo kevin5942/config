@@ -261,6 +261,11 @@ async function resolveRunHeadProofs({
             match.baseRefName === pull.base.ref
           ) {
             proven.add(pull.number);
+            if (pull.mergeable === undefined) {
+              if (match.mergeable === "MERGEABLE") pull.mergeable = true;
+              else if (match.mergeable === "CONFLICTING")
+                pull.mergeable = false;
+            }
           }
         }
       }
@@ -331,7 +336,9 @@ function classifyPullRequests(snapshot) {
 }
 
 async function resolveMergeability({ candidates, requestGet, identity }) {
-  const unresolved = candidates.filter((pull) => pull.mergeable === undefined);
+  const unresolved = candidates.filter(
+    (pull) => pull.identityValid && pull.mergeable === undefined,
+  );
   const selected = unresolved.slice(0, MAX_PULL_REQUEST_DETAILS);
   const lookups = [];
   for (
